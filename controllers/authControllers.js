@@ -106,7 +106,7 @@ async function loginUser(req, res) {
             maxAge: 3600000
         })
 
-        res.send(user.rows[0].name)
+        res.status(200).json({ message: "clodoaldo logado com sucesso!" });
 
 
     } catch (error) {
