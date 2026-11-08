@@ -1,10 +1,12 @@
 'use client'; // Diz ao Next.js que esta tela roda no navegador do utilizador
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const router = useRouter();
 
   async function handleLogin(e) {
     e.preventDefault();
@@ -20,7 +22,7 @@ export default function Login() {
     const data = await response.json();
 
     if (response.ok) {
-      alert(`Sucesso: ${data.message}`);
+      router.push('/dashboard')
     } else {
       alert(`Erro: ${data.Error}`);
     }
@@ -29,7 +31,7 @@ export default function Login() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
       <form onSubmit={handleLogin} className="bg-white p-8 rounded-lg shadow-md w-96 flex flex-col gap-4">
-        <h2 className="text-2xl font-bold text-center text-gray-800">Barbearia SaaS</h2>
+        <h2 className="text-2xl font-bold text-center text-gray-800">Faz teu login ai pai</h2>
         
         <input 
           type="email" 
